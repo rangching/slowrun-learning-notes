@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WBGT 與流汗率補水計算器</title>
+<style>
+:root{--bg:#0B2545;--sf:#11315A;--sf2:#17406F;--line:#2A5584;--text:#F4FBFC;--dim:#A9C6DA;--wave:#1FB5C9;--coral:#FF6B4A;--gold:#F2C14E;--ok:#5FD3A0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","PingFang TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px}
+.w{max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;color:var(--gold)}p{margin:6px 0}.dim{color:var(--dim)}
+label{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}input[type=number],input[type=text]{width:100%;background:var(--sf);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--wave);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.big{font-size:28px;font-weight:700;color:var(--wave)}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{color:var(--dim);font-weight:500}
+tr.on{background:rgba(31,181,201,.18)}button{font:inherit;color:var(--text);background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}button:hover{border-color:var(--wave)}
+.warn{border-color:var(--coral);background:rgba(255,107,74,.1)}.good{border-color:var(--ok);background:rgba(95,211,160,.1)}.yel{border-color:var(--gold);background:rgba(242,193,78,.1)}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.q span{flex:1}.q .b{display:flex;gap:6px}
+.q input{position:absolute;opacity:0}.q label.o{display:inline-block;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--text);min-height:44px}
+.q input:checked+label.o{background:var(--wave);color:#06243f;border-color:var(--wave)}.q input:focus-visible+label.o{outline:2px solid var(--gold)}
+.foot{margin-top:24px;font-size:13px;color:var(--dim)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<h1>WBGT 降速與流汗率補水計算器</h1><p class="dim">依書中附錄 D 的工作表。先用 60 分鐘實測求出個人流汗率，再依當天 WBGT 調整配速。</p>
+<h2>一、流汗率（1 小時穩定試跑）</h2>
+<div class="g"><div><label for="w1">跑前體重 W1（kg）</label><input id="w1" type="number" step="0.1" value="65.0"></div><div><label for="w2">跑後體重 W2（kg，擦乾汗水）</label><input id="w2" type="number" step="0.1" value="64.2"></div>
+<div><label for="f">60 分鐘內飲水量 F（L）</label><input id="f" type="number" step="0.05" value="0.4"></div><div><label for="u">排尿量 U（L，沒有填 0）</label><input id="u" type="number" step="0.05" value="0"></div></div>
+<div class="card"><div class="dim">每小時流汗率 SR = (W1 − W2) + F − U</div><div class="big" id="sr"></div>
+<div class="dim">賽道補水上限：補回流汗率的 50–75%，不超過 100%</div><div class="big" id="tg"></div><p id="tg2" class="dim"></p></div>
+<div class="card yel"><b>防運動相關低血鈉</b><p>口渴才喝，水站小口喝 2–3 口（約 100–150 mL）；不渴就跳過，把水倒在後頸與手腕降溫。出現劇烈頭痛、噁心嘔吐、手錶變緊，或跑後體重比跑前還重，要停下就醫，不要再灌純水。</p></div>
+<h2>二、依 WBGT 調整目標配速</h2>
+<div class="g"><div><label for="wb">當天 WBGT（°C，讀賽事公告或 WBGT 儀）</label><input id="wb" type="number" step="0.5" value="23"></div>
+<div><label for="pm">原目標配速：分</label><input id="pm" type="number" min="3" max="15" value="7"></div><div><label for="ps">原目標配速：秒</label><input id="ps" type="number" min="0" max="59" value="30"></div></div>
+<div class="card" id="hres" role="status" aria-live="polite"></div>
+<table><thead><tr><th>WBGT</th><th>風險</th><th>降速</th></tr></thead><tbody id="tb"></tbody></table><p class="foot">本工具只做教育用的自我檢視，不會儲存或傳送你輸入的資料，也不能取代醫師診斷。</p></div><script>
+const $=id=>document.getElementById(id);
+const B=[[-99,15,"低風險（理想天氣）",0,0,"維持原目標配速，補水依口渴。"],[15,21,"輕中度風險",.02,.04,"前 21 公里改用心率與 Talk Test 控制，避免早段硬追配速，後段心率漂移。"],[21,26,"中高風險（悶熱）",.05,.10,"起跑前 30 分鐘預冷（冰涼飲料、冰毛巾），每個水站把冰水澆在後頸與前臂。"],[26,28.01,"高風險（熱衰竭警戒）",.12,.18,"放棄 PB，改微笑超慢跑＋走跑策略；戴遮陽帽、補電解質與涼水。"],[28.01,99,"極高風險",null,null,"建議取消、改期或改室內訓練；若在賽事現場頭暈且停止出汗，果斷棄賽就醫。"]];
+const rng=["< 15","15–20","21–25","26–28","> 28"];
+$("tb").innerHTML=B.map((b,i)=>`<tr data-i="${i}"><td>${rng[i]}°C</td><td>${b[2]}</td><td>${b[3]===null?"中止高強度與長距離":Math.round(b[3]*100)+"–"+Math.round(b[4]*100)+"%"+(i==3?" 以上":"")}</td></tr>`).join("");
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function upd(){
+ const rd=id=>$(id).value===""?NaN:+$(id).value,w1=rd("w1"),w2=rd("w2"),f=rd("f"),u=rd("u"),sr=(w1-w2)+f-u;
+ const okS=[w1,w2].every(x=>x>=20&&x<=200)&&f>=0&&f<=3&&u>=0&&u<=3&&w1>=w2&&sr>0&&sr<=3;
+ $("sr").textContent=okS?sr.toFixed(2)+" L/hr":"—";
+ if(okS){$("tg").textContent=Math.round(sr*500)+"–"+Math.round(sr*750)+" mL/hr";$("tg2").textContent=`每 15 分鐘約 ${Math.round(sr*125)}–${Math.round(sr*187.5)} mL；上限是 ${Math.round(sr*1000)} mL/hr（流汗率的 100%）`}
+ else{$("tg").textContent="請檢查數字";$("tg2").textContent="體重 20–200 kg、跑前不得輕於跑後；飲水與排尿 0–3 L；流汗率應在 0–3 L/hr 之間。"}
+ if($("wb").value===""||!(+$("wb").value>=-10&&+$("wb").value<=45)||$("pm").value===""||!(+$("pm").value>=3&&+$("pm").value<=15)||!(+$("ps").value>=0&&+$("ps").value<=59)){$("hres").className="card";$("hres").innerHTML="<span class='dim'>請輸入 WBGT（-10 到 45°C）與目標配速（3–15 分 0–59 秒）。</span>";document.querySelectorAll("#tb tr").forEach(r=>r.className="");return}
+ const w=+$("wb").value,p=(+$("pm").value)*60+(+$("ps").value);
+ const i=B.findIndex(b=>w>=b[1-1]&&w<b[1]);const b=B[i<0?0:i];
+ document.querySelectorAll("#tb tr").forEach((r,k)=>r.className=k==(i<0?0:i)?"on":"");
+ let h=`<b>${b[2]}</b><p>${b[5]}</p>`,cls="card";
+ if(b[3]===null){cls="card warn"}
+ else if(b[3]>0){h+=`<p>原配速 ${fmt(p)}／公里 → 建議 <b>${fmt(p*(1+b[3]))}–${fmt(p*(1+b[4]))}</b>／公里（每公里慢 ${Math.round(p*b[3])}–${Math.round(p*b[4])} 秒）${i==3?"，或轉走跑":""}</p>`;cls="card yel"}
+ else cls="card good";
+ $("hres").className=cls;$("hres").innerHTML=h}
+document.addEventListener("input",upd);upd();
+</script></body></html>

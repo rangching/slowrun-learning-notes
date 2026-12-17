@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PAR-Q＋紅旗自評</title>
+<style>
+:root{--bg:#0B2545;--sf:#11315A;--sf2:#17406F;--line:#2A5584;--text:#F4FBFC;--dim:#A9C6DA;--wave:#1FB5C9;--coral:#FF6B4A;--gold:#F2C14E;--ok:#5FD3A0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","PingFang TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px}
+.w{max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;color:var(--gold)}p{margin:6px 0}.dim{color:var(--dim)}
+label{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}input[type=number],input[type=text]{width:100%;background:var(--sf);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--wave);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.big{font-size:28px;font-weight:700;color:var(--wave)}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{color:var(--dim);font-weight:500}
+tr.on{background:rgba(31,181,201,.18)}button{font:inherit;color:var(--text);background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}button:hover{border-color:var(--wave)}
+.warn{border-color:var(--coral);background:rgba(255,107,74,.1)}.good{border-color:var(--ok);background:rgba(95,211,160,.1)}.yel{border-color:var(--gold);background:rgba(242,193,78,.1)}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.q span{flex:1}.q .b{display:flex;gap:6px}
+.q input{position:absolute;opacity:0}.q label.o{display:inline-block;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--text);min-height:44px}
+.q input:checked+label.o{background:var(--wave);color:#06243f;border-color:var(--wave)}.q input:focus-visible+label.o{outline:2px solid var(--gold)}
+.foot{margin-top:24px;font-size:13px;color:var(--dim)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<h1>運動前安全自評：PAR-Q＋紅旗</h1><p class="dim">依書中附錄 A 的分流決策樹。平靜時如實作答；發燒或急性感染請先休養。</p>
+<h2>第一階段：七題基礎初篩</h2><div id="qs"></div>
+<h2>第二階段：有任何一題「是」就要看；七題全是「否」也請確認沒有下列情況</h2>
+<div class="card" id="s2"><p class="dim">下列任一項符合，即屬紅燈，要先就醫。</p>
+<p><label style="display:flex;gap:8px;color:var(--text)"><input type="checkbox" class="r"> 近期心悸、端坐呼吸困難，或靜止血壓持續 ≥ 160/100 mmHg</label></p>
+<p><label style="display:flex;gap:8px;color:var(--text)"><input type="checkbox" class="r"> 近期血糖劇烈波動、頻繁低血糖冒冷汗，或足部感覺遲鈍與未癒潰瘍</label></p>
+<p><label style="display:flex;gap:8px;color:var(--text)"><input type="checkbox" class="r"> 站立或走路就定點刺痛、關節卡鎖腫脹，或近 3 個月剛動過骨科／脊椎手術</label></p></div>
+<div class="card" id="res" role="status" aria-live="polite"></div>
+<h2>紅旗速查：出現就中止訓練</h2>
+<div class="card warn"><b>第一級：立刻停跑，撥打 119</b><ul><li>胸悶壓迫感、痛感放射到左臂／下顎／上背；停跑 2 分鐘仍極度喘促；突發心悸漏拍</li><li>天旋地轉、眼前發黑、意識模糊、昏厥、單側肢體麻木無力或口齒不清</li><li>高溫下停止流汗且神智不清；或大量喝水後劇烈頭痛、噁心嘔吐、手錶變緊浮腫、抽搐（疑運動相關低血鈉，不可再灌純水）</li></ul></div>
+<div class="card yel"><b>第二級：本日中止，預約門診或物理治療</b><ul><li>小腿脛骨、足背或蹠骨單指可按出的尖銳刺痛點，越跑越痛</li><li>膝或踝關節積水腫脹、卡住無法伸直或承重軟腳</li><li>疼痛超過 48 小時未消退且改變走路步態，或出現茶色、可樂色尿液</li></ul></div>
+<div class="card"><b>診間溝通 4 問</b><ol><li>我想從「1 分跑 1 分走」的超慢跑起步，以目前檢查數據安全嗎？</li><li>我的處方藥有沒有會壓低心跳（如乙型阻斷劑）或易誘發低血糖的成分？</li><li>血壓、血糖或關節有哪些要避開的動作與強度上限？</li><li>以我的腎臟與心血管狀況，流汗後的補水量與電解質有特殊禁忌嗎？</li></ol></div>
+<script>
+const Q=["醫師曾告知有心臟疾病，或高血壓且未獲穩定控制","靜止、日常活動或運動時曾感到胸痛、悶痛或壓迫感","過去 12 個月曾因頭暈失去平衡，或發生昏厥／失去意識","曾被診斷其他慢性疾病（糖尿病、腎臟病、氣喘等）","目前服用處方藥控制慢性病（降血壓、心律或降血糖藥）","目前有骨骼、關節或軟組織傷痛，可能因跑步或負重惡化","醫師曾告知「僅能在醫療監督下」進行身體活動"];
+const qs=document.getElementById("qs");
+Q.forEach((t,i)=>{qs.insertAdjacentHTML("beforeend",`<div class="q"><span>${i+1}. ${t}</span><div class="b"><input type="radio" name="q${i}" id="y${i}" value="1"><label class="o" for="y${i}">是</label><input type="radio" name="q${i}" id="n${i}" value="0"><label class="o" for="n${i}">否</label></div></div>`)});
+const res=document.getElementById("res");
+function upd(){
+ const a=Q.map((_,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?+c.value:null});
+ if(a.some(x=>x===null)){res.className="card";res.innerHTML="<span class='dim'>請先回答七題。</span>";return}
+ const any=a.some(x=>x===1),hard=[1,2,6].some(i=>a[i]===1),r2=[...document.querySelectorAll(".r")].some(c=>c.checked);
+ if(r2){res.className="card warn";res.innerHTML="<b>紅燈：先暫停跑步，優先就醫</b><p>第二階段有紅燈項目。請先掛心臟內科、新陳代謝科或骨復健科，帶著下面的「診間溝通 4 問」，取得醫師同意再開始。</p>"}
+ else if(!any){res.className="card good";res.innerHTML="<b>綠燈：可以安全啟動</b><p>七題都是「否」。從 10 分鐘 Talk Test 試跑與第一週課表開始；年滿 65 歲者，年度健檢時仍要告訴醫師你的運動習慣。</p>"}
+ else if(hard){res.className="card warn";res.innerHTML="<b>紅燈：先暫停跑步，優先就醫</b><p>第 2、3、7 題任一為「是」，或第二階段有紅燈項目。請先掛心臟內科、新陳代謝科或骨復健科，帶著下面的「診間溝通 4 問」，取得醫師同意再開始。</p>"}
+ else{res.className="card yel";res.innerHTML="<b>黃燈：帶著清單就醫確認，再用低門檻起步</b><p>多半屬穩定可控的情況。取得主治醫師同意後，一律從「1 分跑 1 分走」的 Zone 1–2 起步，不要跳級衝刺或長距離硬撐。</p>"}
+}
+document.addEventListener("change",upd);upd();
+</script><p class="foot">本工具只做教育用的自我檢視，不會儲存或傳送你輸入的資料，也不能取代醫師診斷。</p></div></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>微笑配速與心率區間計算器</title>
+<style>
+:root{--bg:#0B2545;--sf:#11315A;--sf2:#17406F;--line:#2A5584;--text:#F4FBFC;--dim:#A9C6DA;--wave:#1FB5C9;--coral:#FF6B4A;--gold:#F2C14E;--ok:#5FD3A0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans TC","PingFang TC",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:16px}
+.w{max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px;color:var(--gold)}p{margin:6px 0}.dim{color:var(--dim)}
+label{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}input[type=number],input[type=text]{width:100%;background:var(--sf);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--wave);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.big{font-size:28px;font-weight:700;color:var(--wave)}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{color:var(--dim);font-weight:500}
+tr.on{background:rgba(31,181,201,.18)}button{font:inherit;color:var(--text);background:var(--sf2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}button:hover{border-color:var(--wave)}
+.warn{border-color:var(--coral);background:rgba(255,107,74,.1)}.good{border-color:var(--ok);background:rgba(95,211,160,.1)}.yel{border-color:var(--gold);background:rgba(242,193,78,.1)}
+.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.q span{flex:1}.q .b{display:flex;gap:6px}
+.q input{position:absolute;opacity:0}.q label.o{display:inline-block;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--text);min-height:44px}
+.q input:checked+label.o{background:var(--wave);color:#06243f;border-color:var(--wave)}.q input:focus-visible+label.o{outline:2px solid var(--gold)}
+.foot{margin-top:24px;font-size:13px;color:var(--dim)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<h1>微笑配速與心率區間計算器</h1><p class="dim">田中公式：最大心率 = 208 − 0.7 × 年齡；五區間比例取自書中表 1-2。</p>
+<div class="g"><div><label for="age">年齡（歲）</label><input id="age" type="number" min="10" max="90" value="40" inputmode="numeric"></div>
+<div><label for="pulse">10 秒脈搏數（選填）</label><input id="pulse" type="number" min="0" max="60" inputmode="numeric" placeholder="例如 21"></div></div>
+<p><label style="display:flex;gap:8px;color:var(--text);font-size:15px"><input type="checkbox" id="bb"> 我有服用乙型阻斷劑（藥名常見 -lol 結尾）或其他降心率藥物</label></p>
+<div class="card warn" id="bbw" hidden><b>公式與手錶區間會失準</b><p>這類藥物會直接壓低運動時的最大心率。請改用 Talk Test（能舒適說出完整一句話）搭配 RPE 3–4 分來控制強度，並和醫師確認。下面的數字僅供參考，不要當作控制依據。</p></div>
+<div class="card"><div class="dim">預估最大心率</div><div class="big" id="mx"></div>
+<div class="dim">Zone 2（微笑配速）參考心率</div><div class="big" id="z2"></div><p id="pl" class="dim"></p></div>
+<table><thead><tr><th>區間</th><th>%HRmax</th><th>心率（次/分）</th><th>RPE</th><th>說話測試</th></tr></thead><tbody id="tb"></tbody></table>
+<h2>怎麼用</h2><p>先步行暖身 3 分鐘，再用「比你以為的慢跑還再慢一檔」的速度跑；第 4、8 分鐘開口念一段 15–20 字的完整句子。能流暢念完、表情自然、心率落在 Zone 2，就是你的微笑配速。句子要斷成兩三截，就縮小步幅或改走跑交替。</p><p><b>量 10 秒脈搏：</b>停下後用食指與中指按在手腕拇指側（或頸側），看著秒針數 10 秒的跳動次數，填進上面的欄位，會自動乘以 6 換成每分鐘次數。跑完要立刻量，心率掉得很快。</p><p class="foot">本工具只做教育用的自我檢視，不會儲存或傳送你輸入的資料，也不能取代醫師診斷。</p></div><script>
+const Z=[["Zone 1 極輕恢復",.55,.65,"1–2","可大聲朗讀或唱歌"],["Zone 2 微笑區",.65,.75,"3–4","能說完整長句，偶爾深吸一口氣"],["Zone 3 灰色地帶",.76,.84,"5–6","只能說 4–6 個字"],["Zone 4 乳酸閾值",.85,.91,"7–8","只能擠出 1–2 個單字"],["Zone 5 無氧",.92,1,"9–10","完全無法說話"]];
+const $=id=>document.getElementById(id);
+function upd(){const age=+$("age").value;$("bbw").hidden=!$("bb").checked;
+ if(!(age>=10&&age<=90)){$("mx").textContent="請輸入 10–90 歲";$("z2").textContent="—";$("pl").textContent="";$("tb").innerHTML="";return}
+ const mx=208-.7*age;$("mx").textContent=Math.round(mx)+" 次/分";
+ $("z2").textContent=Math.round(mx*.65)+"–"+Math.round(mx*.75)+" 次/分";
+ const p=+$("pulse").value;let msg="";
+ if(p>0&&(p<5||p>45)){msg="10 秒脈搏數請填 5–45 之間"}else if(p>0){const bpm=p*6;const z=Z.findIndex(z=>bpm>=Math.round(mx*z[1])&&bpm<=Math.round(mx*z[2]));msg=`10 秒 ${p} 下 ≈ ${bpm} 次/分，`+(z>=0?`落在 ${Z[z][0]}。`:(bpm<mx*.55?"低於 Zone 1。":"介於區間之間。"))}
+ $("pl").textContent=msg;
+ $("tb").innerHTML=Z.map((z,i)=>`<tr class="${i==1?"on":""}"><td>${z[0]}</td><td>${Math.round(z[1]*100)}–${Math.round(z[2]*100)}%</td><td><b>${Math.round(mx*z[1])}–${Math.round(mx*z[2])}</b></td><td>${z[3]}</td><td>${z[4]}</td></tr>`).join("")}
+document.addEventListener("input",upd);document.addEventListener("change",upd);upd();
+</script></body></html>
