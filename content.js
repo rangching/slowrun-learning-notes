@@ -115,7 +115,7 @@ window.UNITS = [
     "能排出三週微習慣計畫與第一場 42.195 分鐘的時間挑戰"
   ],
   tags: "微習慣、非黑即白、內源性大麻素、BDNF、迷走神經、HRV",
-  status: "planned", estDur: "13 分鐘", segWord: "小節",
+  status: "done", estDur: "15 分鐘", segWord: "小節",
   sections: [
     {t:0, title: "為什麼完美計畫總是流產"},
     {t:86, title: "步行與慢跑的抗憂鬱證據"},
