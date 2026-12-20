@@ -475,7 +475,7 @@ window.UNITS = [
     "能說出濕熱賽事的降速、預冷原則，以及低血鈉與中暑的紅旗訊號"
   ],
   tags: "肝醣、碳水補給、腸胃訓練、流汗率、熱適應、低血鈉",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0, title:"撞牆其實是資源管理失敗"},
     {t:73, title:"肝醣油箱有多大"},
