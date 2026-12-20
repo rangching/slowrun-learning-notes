@@ -259,7 +259,7 @@ window.UNITS = [
     "能照 4 週銜接表把室內原地跑安全轉到戶外，並判斷何時該停練或就醫"
   ],
   tags: "1 分跑 1 分走、跑走比、打斷久坐、室內轉戶外、漸進肌力",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0, title:"斷層陷阱：散步太輕、連跑太痛"},
     {t:83.5, title:"1 分跑 1 分走：一項長者隨機對照試驗的做法"},
@@ -332,7 +332,7 @@ window.UNITS = [
     "能用 RPE、心率與說話測試判斷今天該跑哪一種強度"
   ],
   tags: "80/20、極化、金字塔、灰色地帶、強度分布、Talk Test",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0, title:"灰色地帶陷阱：認真卻越跑越卡"},
     {t:108.5, title:"三區間與五區間：先把術語對齊"},
@@ -410,7 +410,7 @@ window.UNITS = [
     "能在缺課、下雨或小腿緊繃時，用交叉訓練與缺課三原則安全重排"
   ],
   tags: "週期化、減量週、長距離封頂、交叉訓練、Tapering、缺課重排",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0, title:"為什麼從 30 分鐘到 42 公里是鴻溝"},
     {t:98, title:"3 比 1 節律：每四週退一步"},
