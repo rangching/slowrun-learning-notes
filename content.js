@@ -574,7 +574,7 @@ window.UNITS = [
     "能列出碳板鞋的漸進啟用步驟，以及骨應力損傷的紅旗症狀"
   ],
   tags: "跑鞋輪替、碳板鞋、超臨界泡棉、骨應力損傷、跑鞋壽命、防摩擦",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0, title:"從赤足熱潮到厚底碳板"},
     {t:66, title:"負荷不會消失，只會轉移"},
