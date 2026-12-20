@@ -11,7 +11,7 @@ window.SERIES_TRAILER = "";  // 系列前導片 ID（延續型系列）
 window.VIDEO_LINKS = {
   u01: { youtube: "b83sR528iPE", mp4: "", duration: "14:23", sections: [15, 99.5, 207, 360.5, 455.5, 541.5, 659, 755.5], noVoice: "", short: "" },
   u02: { youtube: "PiIXYZQzCJI", mp4: "", duration: "14:44", sections: [15, 100.5, 197.5, 308.5, 397, 474.5, 589.5, 695], noVoice: "", short: "" },
-  u03: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
+  u03: { youtube: "OJS_bnhMowI", mp4: "", duration: "14:38", sections: null, noVoice: "", short: "" },
   u04: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
   u05: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
   u06: { youtube: "", mp4: "", duration: "", sections: null, noVoice: "", short: "" },
