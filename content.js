@@ -187,7 +187,7 @@ window.UNITS = [
     "能做 5 項居家底盤快篩，並辨認組織過勞與骨應力的紅旗"
   ],
   tags: "組織適應、步頻、著地方式、底盤快篩、骨應力、低質心",
-  status: "planned", estDur: "14 分鐘", segWord: "小節",
+  status: "done", estDur: "14 分鐘", segWord: "小節",
   sections: [
     {t:0,   title: "大引擎裝弱底盤的跑傷"},
     {t:95,  title: "組織適應時間差：誰先準備好"},
